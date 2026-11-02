@@ -1,3 +1,8 @@
+# 10.3.0
+- update Electron target and test dependency to v45.2.1 (Node 24.22.1, Chromium 156)
+- audited the selectors Electron 45 / Chromium 156 send to the window: no new `PROPanel` implementation is needed
+- document Electron 45.2.1 support in README
+
 # 10.2.0
 - implement `orderFrontKeepWindowKeyState` on `PROPanel`: Chromium 150 (Electron 43) sends it from the `BrowserWindow.showInactive()` path, and the class swap dropped the original implementation, crashing the app with `NSInvalidArgumentException` (Sentry DESKTOP-APP-KV6)
 - set the WindowServer "prevents activation" tag in `makePanel()` (cleared in `makeWindow()`): the NSWindowStyleMaskNonactivatingPanel bit reported by the styleMask getter is only synced to the WindowServer during real NSPanel initialization, so class-swapped panels were still activating the app on click (AKI-10880)
